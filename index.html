@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <title>Plan de Clase Interactivo - Sin JS</title>
@@ -21,36 +22,53 @@
       --border-radius: 12px;
       --transition: 0.3s ease;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-page);
-      background-image: url('images/science-pattern.png'); /* Patrón de ciencia */
+      background-image: url('images/science-pattern.png');
+      /* Patrón de ciencia */
       background-repeat: repeat;
       color: var(--text-default);
       min-height: 100vh;
       display: flex;
       align-items: stretch;
     }
-    input[type="radio"] { display: none; }
+
+    input[type="radio"] {
+      display: none;
+    }
+
     .main-container {
       display: flex;
       flex: 1;
       overflow: hidden;
     }
+
     /* Sidebar de navegación */
     .sidebar {
       width: 200px;
       background: var(--color-primary);
       display: flex;
       flex-direction: column;
-      justify-content: space-between; /* distribuye nav y footer */
+      justify-content: space-between;
+      /* distribuye nav y footer */
       padding: 2rem 0;
     }
+
     .sidebar .nav-items {
       display: flex;
       flex-direction: column;
     }
+
     .sidebar label {
       display: flex;
       align-items: center;
@@ -62,29 +80,40 @@
       transition: background var(--transition);
       border-left: 4px solid transparent;
     }
-    .sidebar label:hover { background: rgba(255,255,255,0.1); }
-    #justificacion:checked ~ .main-container .sidebar label[for="justificacion"],
-    #objetivo:checked      ~ .main-container .sidebar label[for="objetivo"],
-    #competencias:checked  ~ .main-container .sidebar label[for="competencias"],
-    #recursos:checked      ~ .main-container .sidebar label[for="recursos"] {
+
+    .sidebar label:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    #justificacion:checked~.main-container .sidebar label[for="justificacion"],
+    #objetivo:checked~.main-container .sidebar label[for="objetivo"],
+    #competencias:checked~.main-container .sidebar label[for="competencias"],
+    #recursos:checked~.main-container .sidebar label[for="recursos"] {
       background: var(--color-primary-light);
       border-left-color: #fff;
     }
-    .sidebar label i { font-size: 1.25rem; }
+
+    .sidebar label i {
+      font-size: 1.25rem;
+    }
+
     .sidebar-footer {
       text-align: center;
       padding: 1rem;
       font-size: 0.75rem;
-      color: rgba(255,255,255,0.7);
+      color: rgba(255, 255, 255, 0.7);
     }
+
     .sidebar-footer a {
-      color: rgba(255,255,255,0.7);
+      color: rgba(255, 255, 255, 0.7);
       margin: 0 0.3rem;
       transition: color var(--transition);
     }
+
     .sidebar-footer a:hover {
       color: #fff;
     }
+
     .content-area {
       flex: 1;
       display: flex;
@@ -94,10 +123,11 @@
       overflow-y: auto;
       background: transparent;
     }
+
     .info-box {
       background: var(--bg-card);
       border-radius: var(--border-radius);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
       overflow: hidden;
       max-width: 700px;
       width: 100%;
@@ -106,6 +136,7 @@
       transition: opacity var(--transition), transform var(--transition);
       display: none;
     }
+
     .info-box .info-header {
       background: var(--color-primary-light);
       color: #fff;
@@ -114,27 +145,35 @@
       gap: 0.75rem;
       padding: 1rem;
     }
-    .info-box .info-header i { font-size: 1.5rem; }
+
+    .info-box .info-header i {
+      font-size: 1.5rem;
+    }
+
     .info-box .info-header h2 {
       font-size: 1.25rem;
       font-weight: 700;
       margin: 0;
     }
+
     .info-box .info-content {
       padding: 1.5rem;
       font-size: 1rem;
       line-height: 1.5;
     }
+
     .info-box .info-content ul {
       list-style: none;
       padding: 0;
       margin: 0;
     }
+
     .info-box .info-content ul li {
       position: relative;
       padding-left: 1.5rem;
       margin-bottom: 0.75rem;
     }
+
     .info-box .info-content ul li::before {
       content: '\f058';
       font-family: 'Font Awesome 6 Free';
@@ -143,51 +182,68 @@
       left: 0;
       color: var(--color-primary);
     }
+
     .info-box .divider {
       height: 4px;
       background: var(--color-primary);
       border: none;
       margin: 0;
     }
-    #justificacion:checked ~ .main-container .content-area #box-justificacion,
-    #objetivo:checked      ~ .main-container .content-area #box-objetivo,
-    #competencias:checked  ~ .main-container .content-area #box-competencias,
-    #recursos:checked      ~ .main-container .content-area #box-recursos {
+
+    #justificacion:checked~.main-container .content-area #box-justificacion,
+    #objetivo:checked~.main-container .content-area #box-objetivo,
+    #competencias:checked~.main-container .content-area #box-competencias,
+    #recursos:checked~.main-container .content-area #box-recursos {
       display: block;
       opacity: 1;
       transform: translateY(0);
     }
+
     @media screen and (max-width: 768px) {
-      body { flex-direction: column; }
+      body {
+        flex-direction: column;
+      }
+
       .sidebar {
         width: 100%;
         flex-direction: row;
         justify-content: space-between;
         padding: 1rem;
-        flex-wrap: wrap; /* Permite que los elementos se ajusten si no caben */
+        flex-wrap: wrap;
+        /* Permite que los elementos se ajusten si no caben */
       }
-      .sidebar .nav-items { 
-        flex-direction: row; 
-        flex: 1; /* Distribuye los elementos de manera uniforme */
+
+      .sidebar .nav-items {
+        flex-direction: row;
+        flex: 1;
+        /* Distribuye los elementos de manera uniforme */
       }
-      .sidebar label { 
-        border-left: none; 
-        border-bottom: 3px solid transparent; 
-        flex: 1; /* Asegura que cada botón ocupe el mismo espacio */
-        justify-content: center; 
-        max-width: 25%; /* Limita el ancho de cada botón al 25% */
+
+      .sidebar label {
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        flex: 1;
+        /* Asegura que cada botón ocupe el mismo espacio */
+        justify-content: center;
+        max-width: 25%;
+        /* Limita el ancho de cada botón al 25% */
       }
-      #justificacion:checked ~ .main-container .sidebar label[for="justificacion"],
-      #objetivo:checked      ~ .main-container .sidebar label[for="objetivo"],
-      #competencias:checked  ~ .main-container .sidebar label[for="competencias"],
-      #recursos:checked      ~ .main-container .sidebar label[for="recursos"] {
+
+      #justificacion:checked~.main-container .sidebar label[for="justificacion"],
+      #objetivo:checked~.main-container .sidebar label[for="objetivo"],
+      #competencias:checked~.main-container .sidebar label[for="competencias"],
+      #recursos:checked~.main-container .sidebar label[for="recursos"] {
         background: var(--color-primary-light);
         border-bottom-color: #fff;
       }
-      .sidebar-footer { display: none; }
+
+      .sidebar-footer {
+        display: none;
+      }
     }
   </style>
 </head>
+
 <body>
   <input type="radio" name="panel" id="justificacion" checked>
   <input type="radio" name="panel" id="objetivo">
@@ -201,10 +257,12 @@
         <label for="objetivo"><i class="fas fa-clipboard-list"></i><span>Objetivos del curso</span></label>
         <label for="competencias"><i class="fas fa-award"></i><span>Competencias transversales</span></label>
         <label for="recursos"><i class="fas fa-book"></i><span>Resultados de aprendizaje
-        </span></label>
+          </span></label>
       </div>
       <div class="sidebar-footer">
-        <img src="https://www.unicordoba.edu.co/wp-content/uploads/2021/06/Escudo-Universidad-de-Cordoba-1-1343x2048.png" alt="Logo Universidad de Córdoba" style="max-width:80px; margin: 0 auto 0.5rem; display:block;">
+        <img
+          src="https://www.unicordoba.edu.co/wp-content/uploads/2021/06/Escudo-Universidad-de-Cordoba-1-1343x2048.png"
+          alt="Logo Universidad de Córdoba" style="max-width:80px; margin: 0 auto 0.5rem; display:block;">
         <p>© 2025 Universidad de Córdoba</p>
         <p>
           <a href="#"><i class="fab fa-twitter"></i></a>
@@ -215,54 +273,98 @@
 
     <section class="content-area">
       <div id="box-justificacion" class="info-box">
-        <div class="info-header"><i class="fas fa-lightbulb"></i><h2>Justificación</h2></div>
+        <div class="info-header"><i class="fas fa-lightbulb"></i>
+          <h2>Justificación</h2>
+        </div>
         <hr class="divider">
         <div class="info-content">
-          <p>El curso de procesos evaluativos de las ciencias naturales en la formación del maestrante en el programa de Maestría en didáctica de las ciencias 
-naturales ubicado en el tercer semestre, atiende a la necesidad contextual de una comprensión integral de los principios básicos de la evaluación 
-del aprendizaje, amparada en una perspectiva didáctica que direccione el trabajo del docente de las ciencias desde diversos abordajes</p>
+          <p>El docente, como especialista en pedagogía y enseñanza, posee saberes que lo distinguen de otros
+            profesionales. Entre estos, destaca
+            el conocimiento didáctico específico, que le permite planificar, tomar decisiones en su labor educativa y
+            evaluar su práctica, además
+            de generar saberes particulares sobre los contenidos que imparte, los objetivos que persigue, las
+            estrategias que emplea, los métodos
+            de evaluación y la pertinencia de su enseñanza en relación con las realidades y necesidades del contexto.
+          </p>
         </div>
       </div>
       <div id="box-objetivo" class="info-box">
-        <div class="info-header"><i class="fas fa-clipboard-list"></i><h2>Objetivos</h2></div>
+        <div class="info-header"><i class="fas fa-clipboard-list"></i>
+          <h2>Objetivos</h2>
+        </div>
         <hr class="divider">
         <div class="info-content">
-        <div class="info-content">
-          <ul>
-            <li>Describir las prácticas evaluativas del aprendizaje en ciencias y sus reconfiguraciones en el currículo escolar</li>
-            <li>Analizar los aportes de una evaluación del aprendizaje de las ciencias orientada al aprendizaje y la metacognición</li>
-            <li>Diseñar instrumentos de evaluación formativa como la rúbrica y el portafolios como oportunidades de aprender las ciencias en el contexto escolar</li>
-            <li>Diseñar preguntas como herramientas cognitivas y potenciadoras del aprendizaje de las ciencias en el contexto escolar.</li>
-          </ul>
-        </div>
+          <div class="info-content">
+            <ul>
+              <li>Diseñar y aplicar estrategias pedagógicas basadas en la fundamentación teórica de la didáctica de la
+                Biología</li>
+              <li>Evaluar los principios teóricos y metodológicos de la didáctica de la Biología</li>
+              <li>Reconocer las particularidades epistemológicas de la Biología como disciplina científica y analizar
+                sus implicaciones en la enseñanza,
+                integrando enfoques interdisciplinarios y contextualizados a la realidad colombiana </li>
+              <li>Implementar estrategias didácticas innovadoras (como el aprendizaje basado en proyectos, el uso de TIC
+                o la educación al aire libre)
+                para enriquecer la enseñanza de la Biología.</li>
+            </ul>
+          </div>
         </div>
       </div>
       <div id="box-competencias" class="info-box">
-        <div class="info-header"><i class="fas fa-award"></i><h2>Competencias transversales</h2></div>
+        <div class="info-header"><i class="fas fa-award"></i>
+          <h2>Competencias transversales</h2>
+        </div>
         <hr class="divider">
         <div class="info-content">
           <ul>
-            <li>Comunicativa: Actividades de lectura, argumentación y producción textual</li>
-            <li>Competencia Ciudadana, Paz, Resolución de Conflictos y Procesos de reconciliación y sana convivencia: Trabajo en grupo, Trabajo 
-colaborativo, respeto de las ideas, puntos de vista, argumentos y comportamientos de los compañeros, simulaciones (microclases)</li>
-            <li>Competencia Emprendimiento e Innovación: actividades propositivas a través de Aprendizaje basado en problemas, estudio de casos, 
-juego de roles y retos.  </li>
+            <li>SABER: Analizar y explicar las características epistemológicas de los conocimientos biológicos, así como
+              su relación con el conocimiento
+              profesional docente, Sustentar argumentos teóricos y prácticos sobre la importancia de la Biología como
+              campo de conocimiento y acción en la
+              formación integral de los estudiantes. </li>
+            <li>SABER HACER: Reflexionar sobre las prácticas de enseñanza de la Biología, integrando referentes
+              conceptuales de la disciplina y la didáctica
+              para enriquecerlas, Analizar prácticas de enseñanza para proponer alternativas que optimicen el
+              aprendizaje de la Biología. </li>
+            <li>SABER SER: Asumir el rol de docente como agente activo en la producción de conocimiento pedagógico y
+              didáctico, capaz de transformar
+              contextos educativos, Actuar como agente de cambio en contextos educativos, integrando la enseñanza de la
+              Biología con problemáticas sociales y
+              ambientales relevantes.</li>
+            <li>
+              COMUNICATIVAS:
+              Argumentar, escuchar activamente y contrastar puntos de vista en discusiones sobre dilemas éticos o
+              controversias científicas, Expresar ideas, hallazgos y conclusiones científicas obtenidas en lecturas de
+              artículos científicos, investigaciones, experimentos,
+              análisis de casos utilizando un lenguaje preciso, adaptado a compañeros, docentes o comunidad educativa, y
+              apoyándose en recursos
+              visuales, gráficos o modelos.</li>
           </ul>
         </div>
       </div>
       <div id="box-recursos" class="info-box">
-        <div class="info-header"><i class="fas fa-book"></i><h2>Recursos</h2></div>
+        <div class="info-header"><i class="fas fa-book"></i>
+          <h2>Recursos</h2>
+        </div>
         <hr class="divider">
         <div class="info-content">
           <ul>
-            <li>Textos académicos</li>
-            <li>Material multimedia</li>
-            <li>OVA y recursos interactivos</li>
-            <li>Talleres y análisis de casos</li>
+            <li>Diseñar y planificar
+              secuencias didácticas
+              innovadoras y
+              contextualizadas para la
+              enseñanza de las ciencias naturales</li>
+            <li>Análisis crítico de los componentes del conocimiento profesional</li>
+            <li>Promover el aprendizaje significativo y crítico en los estudiantes</li>
+            <li>Identificar y contrastar
+              los principales hitos
+              históricos, teorías y
+              autores que han influido
+              en la didáctica</li>
           </ul>
         </div>
       </div>
     </section>
   </div>
 </body>
+
 </html>
